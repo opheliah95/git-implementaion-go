@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 )
 
@@ -153,6 +154,16 @@ func main() {
 
 			}
 		}
+	case "ls-tree":
+		flag := os.Args[2]
+		tree_sha := os.Args[3]
+
+		if flag == "--name-only" {
+			//fmt.Println("ls- tree command --name-only", tree_sha)
+			tree_data, _ := regexp.Compile("tree [a-z0-9]+\\0")
+			fmt.Println(tree_data.MatchString(tree_sha))
+		}
+
 	case "init":
 		//TODO: Uncomment the code below to pass the first stage!
 
