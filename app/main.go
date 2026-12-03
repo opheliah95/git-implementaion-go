@@ -164,7 +164,7 @@ func main() {
 				return
 			}
 
-			fmt.Println(string(content))
+			fmt.Printf("at %s formatted content is %s", tree_folder, string(content))
 
 			tree_data, _ := regexp.Compile("tree [a-z0-9]+\\0")
 			fmt.Println(tree_data.MatchString(string(content)))
