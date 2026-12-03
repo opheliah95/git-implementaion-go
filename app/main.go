@@ -156,7 +156,7 @@ func main() {
 				return
 			}
 
-			fmt.Printf("at %s formatted content is %s", tree_folder, decomp)
+			//fmt.Printf("at %s formatted content is %s", tree_folder, decomp)
 
 			tree_data, _ := regexp.Compile("tree [a-z0-9]+\\0")
 			obj_data, _ := regexp.Compile("[0-9]{5} [a-zA-Z0-9_-]+\\0 [a-z0-9]{40}")
