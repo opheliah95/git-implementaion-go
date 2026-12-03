@@ -123,23 +123,12 @@ func main() {
 				} else {
 
 					//zlib decompress
-					b := bytes.NewReader(data)
-
-					r, err := zlib.NewReader(b)
-					if err != nil {
-						panic(err)
-					}
-
-					buf := new(bytes.Buffer)
-					buf.ReadFrom(r)
-					p := buf.String()
-					defer r.Close() // close zlib readerr
+					res := zlip_decompression(data)
 
 					//p, err := io.ReadAll(r)
 					if err != nil {
 						panic(err)
 					} else {
-						res := string(p)
 						//res_digit_str := fmt.Sprintf("%d", len(res))
 						null_byte_len := len("\x00")
 						sub_idx := find_index(res, "\x00")
@@ -170,7 +159,15 @@ func main() {
 			fmt.Printf("at %s formatted content is %s", tree_folder, decomp)
 
 			tree_data, _ := regexp.Compile("tree [a-z0-9]+\\0")
-			fmt.Println(tree_data.MatchString(string(decomp)))
+			obj_data, _ := regexp.Compile("[0-9]{5} [a-zA-Z0-9_-]+\\0 [a-z0-9]{40}")
+			// contains the tree header
+			if tree_data.MatchString(string(decomp)) {
+				res := obj_data.FindAllString(decomp, -1)
+				for _, val := range res {
+					fmt.Println("val of file is ", val)
+				}
+
+			}
 		}
 
 	case "init":
