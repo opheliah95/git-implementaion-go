@@ -6,6 +6,7 @@ import (
 	"crypto/sha1"
 	"encoding/hex"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -203,8 +204,7 @@ func get_tree_hash_path(hash string) string {
 	return full_path
 }
 
-
-func zlip_decompression(data bytes[]) string {
+func zlip_decompression(data []byte) string {
 	//reader for bytes
 	b := bytes.NewReader(data)
 	// create decompressor
@@ -215,7 +215,7 @@ func zlip_decompression(data bytes[]) string {
 
 	defer r.Close() // close zlib readerr
 
-	var sb strings.Builder	
+	var sb strings.Builder
 
 	if _, err := io.Copy(&sb, r); err != nil {
 		panic(err)
