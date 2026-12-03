@@ -40,6 +40,7 @@ func main() {
 	objects := make(map[string]string)
 	// You can use print statements as follows for debugging, they'll be visible when running tests.
 	fmt.Fprintf(os.Stderr, "Logs from your program will appear here!\n")
+	blob_folder := ".git/objects"
 
 	if len(os.Args) < 2 {
 		fmt.Fprintf(os.Stderr, "usage: mygit <command> [<args>...]\n")
@@ -63,7 +64,6 @@ func main() {
 			content_len := len(content)
 
 			// store data to blob object
-			blob_folder := ".git/objects"
 			zlib_format := fmt.Sprintf("blob %d\x00%s", content_len, content)
 
 			// computing blob and sha
@@ -112,11 +112,7 @@ func main() {
 
 		if flag == "-p" {
 			// fetch from folder
-			blob_folder := ".git/objects"
-			sub_folder := hash[:2]
-			file_name := hash[2:]
-			file_slice := []string{blob_folder, sub_folder, file_name}
-			full_path := strings.Join(file_slice, "/")
+			full_path := get_tree_hash_path(hash)
 
 			if _, err := os.Stat(full_path); err != nil {
 				panic(err)
@@ -160,8 +156,18 @@ func main() {
 
 		if flag == "--name-only" {
 			//fmt.Println("ls- tree command --name-only", tree_sha)
+			tree_folder := get_tree_hash_path(tree_sha)
+			content, err := os.ReadFile(tree_folder)
+
+			if err != nil {
+				fmt.Println("error reading file: ", err)
+				return
+			}
+
+			fmt.Println(string(content))
+
 			tree_data, _ := regexp.Compile("tree [a-z0-9]+\\0")
-			fmt.Println(tree_data.MatchString(tree_sha))
+			fmt.Println(tree_data.MatchString(string(content)))
 		}
 
 	case "init":
@@ -184,4 +190,13 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Unknown command %s\n", command)
 		os.Exit(1)
 	}
+}
+
+func get_tree_hash_path(hash string) string {
+	blob_folder := ".git/objects"
+	sub_folder := hash[:2]
+	file_name := hash[2:]
+	file_slice := []string{blob_folder, sub_folder, file_name}
+	full_path := strings.Join(file_slice, "/")
+	return full_path
 }
