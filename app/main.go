@@ -159,15 +159,17 @@ func main() {
 			tree_folder := get_tree_hash_path(tree_sha)
 			content, err := os.ReadFile(tree_folder)
 
+			decomp := zlip_decompression(content)
+
 			if err != nil {
 				fmt.Println("error reading file: ", err)
 				return
 			}
 
-			fmt.Printf("at %s formatted content is %s", tree_folder, string(content))
+			fmt.Printf("at %s formatted content is %s", tree_folder, decomp)
 
 			tree_data, _ := regexp.Compile("tree [a-z0-9]+\\0")
-			fmt.Println(tree_data.MatchString(string(content)))
+			fmt.Println(tree_data.MatchString(string(decomp)))
 		}
 
 	case "init":
@@ -199,4 +201,27 @@ func get_tree_hash_path(hash string) string {
 	file_slice := []string{blob_folder, sub_folder, file_name}
 	full_path := strings.Join(file_slice, "/")
 	return full_path
+}
+
+
+func zlip_decompression(data bytes[]) string {
+	//reader for bytes
+	b := bytes.NewReader(data)
+	// create decompressor
+	r, err := zlib.NewReader(b)
+	if err != nil {
+		panic(err)
+	}
+
+	defer r.Close() // close zlib readerr
+
+	var sb strings.Builder	
+
+	if _, err := io.Copy(&sb, r); err != nil {
+		panic(err)
+	}
+
+	res := sb.String()
+	return res
+
 }
