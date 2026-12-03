@@ -158,11 +158,12 @@ func main() {
 
 			tree_data, _ := regexp.Compile("tree [a-z0-9]+\\0")
 			obj_data, _ := regexp.Compile("[0-9]{5} [a-zA-Z0-9_-]+\\0 [a-z0-9]{40}")
-			fmt.Printf("at %s formatted content is %s, contains tree=%s", tree_folder, decomp, tree_data.MatchString(decomp))
+			//fmt.Printf("at %s formatted content is %s, contains tree=%s", tree_folder, decomp, tree_data.MatchString(decomp))
 
 			// contains the tree header
 			if tree_data.MatchString(decomp) {
 				res := obj_data.FindAllString(decomp, -1)
+				fmt.Println("the res are %s", res)
 				for _, val := range res {
 					fmt.Println("val of file is ", val)
 				}
