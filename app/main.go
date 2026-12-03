@@ -163,7 +163,7 @@ func main() {
 			// contains the tree header
 			if tree_data.MatchString(decomp) {
 				res := obj_data.FindAllString(decomp, -1)
-				fmt.Println("the res are %s", res)
+				fmt.Println("data found=", obj_data.MatchString(decomp))
 				for _, val := range res {
 					fmt.Println("val of file is ", val)
 				}
