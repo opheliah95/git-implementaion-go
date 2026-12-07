@@ -167,7 +167,8 @@ func main() {
 				res := obj_data.FindAllString(decomp_new, -1)
 				//fmt.Println("data found=", obj_data.MatchString(decomp))
 				for _, val := range res {
-					fmt.Println(strings.Trim(val, "\x00"))
+					new_val := strings.Trim(val, "\x00")
+					fmt.Println(strings.TrimSpace(new_val))
 				}
 
 			}
