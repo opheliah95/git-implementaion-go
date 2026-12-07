@@ -157,7 +157,7 @@ func main() {
 			}
 
 			tree_data, _ := regexp.Compile("tree [a-z0-9]+\\0")
-			obj_data, _ := regexp.Compile(" [a-zA-Z0-9_-]+\\0")
+			obj_data, _ := regexp.Compile("(?!tree) [a-zA-Z0-9_-]+\\0")
 			fmt.Printf("at %s formatted content is %s, contains tree=%s", tree_folder, decomp, tree_data.MatchString(decomp))
 
 			// contains the tree header
